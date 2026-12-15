@@ -219,13 +219,16 @@ test('Codex groups attached side threads into parent sideThreads and filters bou
   fs.writeFileSync(path.join(sessDir, 'rollout-orphan.jsonl'), JSON.stringify({
     type: 'session_meta', payload: { id: 'side-orphan', thread_source: 'user', source: 'vscode', attached_thread: true, forked_from_id: 'missing-parent' }
   }) + '\n');
+  fs.utimesSync(path.join(sessDir, 'rollout-main.jsonl'), new Date('2026-12-15T10:00:00Z'), new Date('2026-12-15T10:00:00Z'));
+  fs.utimesSync(path.join(sessDir, 'rollout-side.jsonl'), new Date('2026-12-15T12:00:00Z'), new Date('2026-12-15T12:00:00Z'));
+  fs.utimesSync(path.join(sessDir, 'rollout-orphan.jsonl'), new Date('2026-12-15T09:00:00Z'), new Date('2026-12-15T09:00:00Z'));
   try {
     const svc = createTimelineService({ codexDir: dir });
     const list = await svc.listSessions({ source: 'codex', includeSubagents: false });
     assert.deepEqual(list.map(s => s.id), ['main-1', 'side-orphan']);
     assert.equal(list[0].sideThreads.length, 1);
     assert.equal(list[0].sideThreads[0].id, 'side-1');
-    assert.equal(list[0].updatedAt, '2026-12-15T12:00:00Z');
+    assert.equal(Date.parse(list[0].updatedAt), Date.parse('2026-12-15T12:00:00Z'));
     assert.equal(list[1].kind, 'side');
     const turns = await svc.getTimeline({ source: 'codex', sessionId: 'side-1' });
     assert.deepEqual(turns.map(t => t.question.text), ['真正的侧边提问']);

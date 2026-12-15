@@ -100,6 +100,6 @@ async function verifyHttp() {
 for (const file of walkJs(ROOT).sort()) {
   runSync(['--check', file]);
 }
-runSync(['--test', '--test-isolation=none', 'tests/test_adapters.mjs']);
+runSync(['--test', 'tests/test_adapters.mjs']);
 await verifyHttp();
 console.log('Verification passed');
