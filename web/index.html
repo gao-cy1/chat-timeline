@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对话时间轴</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <header>
+    <h1>对话时间轴</h1>
+    <div class="controls">
+      <label id="source-field">数据源<select id="source"><option value="codex">Codex</option><option value="antigravity">Antigravity</option></select></label>
+      <label id="session-search-field">查找会话<input id="session-search" type="search" placeholder="会话标题或 ID"></label>
+      <label id="session-field">会话<select id="session"></select></label>
+      <label>关键词<input id="keyword" type="search" placeholder="搜索本会话"></label>
+    </div>
+    <div class="switches">
+      <label id="follow-field"><input id="follow" type="checkbox" checked> 自动跟随最新</label>
+      <label><input id="commentary" type="checkbox"> 显示中间播报</label>
+      <label id="subagent-field"><input id="subagents" type="checkbox"> 显示后台/子线程</label>
+      <button id="order" type="button" aria-label="切换正序或倒序">正序</button>
+    </div>
+    <div id="thread-pills" class="thread-pills" hidden aria-label="主对话与侧边聊天切换"></div>
+    <p id="status" role="status"></p>
+  </header>
+  <main>
+    <section class="index" aria-label="轮次索引"><ol id="turns"></ol></section>
+    <section id="preview" aria-label="轮次预览"></section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="copy-dialog" aria-labelledby="copy-label" hidden>
+    <label id="copy-label" for="copy-text">请按 Ctrl+C 复制</label>
+    <textarea id="copy-text" readonly rows="6"></textarea>
+    <button id="copy-close" type="button">关闭</button>
+  </dialog>
+  <script src="/markdown.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

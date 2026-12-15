@@ -1,0 +1,3 @@
+{"type":"USER_INPUT","source":"USER_EXPLICIT","step_index":1,"content":["如何检查","时间轴？"]}
+{"type":"PLANNER_RESPONSE","source":"MODEL","step_index":2,"tool_calls":[{"name":"read_file"},{"name":"list_files"}]}
+{"type":"PLANNER_RESPONSE","source":"MODEL","step_index":3,"content":"截断","truncated_fields":["content"]}

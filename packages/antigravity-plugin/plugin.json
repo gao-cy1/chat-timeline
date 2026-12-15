@@ -1,0 +1,7 @@
+{
+  "name": "chat-timeline",
+  "title": "对话时间轴",
+  "description": "只读解析对话记录并按时间轴索引每轮提问与回答。",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg"
+}

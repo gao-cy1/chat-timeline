@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run syntax, unit, and HTTP checks
+        run: node tests/verify.mjs
+      - name: Build release archives
+        shell: pwsh
+        run: ./scripts/build_releases.ps1
